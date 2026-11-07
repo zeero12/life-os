@@ -1,0 +1,273 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // GLOBAL SAFETY NET (Default-Deny Catch-All)
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // HARDENED PRIMITIVE HELPERS
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSheetId(sheetId) {
+      return sheetId is string &&
+        sheetId.size() >= 12 &&
+        sheetId.size() <= 32 &&
+        (
+          sheetId == 'sheet1_values' ||
+          sheetId == 'sheet2_goals' ||
+          sheetId == 'sheet3_milestones' ||
+          sheetId == 'sheet4_weekly_tasks' ||
+          sheetId == 'sheet5_nightly_sessions' ||
+          sheetId == 'sheet6_streaks' ||
+          sheetId == 'sheet7_anti_goals' ||
+          sheetId == 'sheet8_sacrifices'
+        );
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Master Gate: Verifies parent /users/{uid} workspace exists and is owned by request.auth.uid
+    function isParentWorkspaceOwner(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid)) &&
+        get(/databases/$(database)/documents/users/$(uid)).data.uid == request.auth.uid;
+    }
+
+    // =========================================================================
+    // ENTITY VALIDATION BLUEPRINTS (Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserWorkspace(data, uid) {
+      return data.keys().hasAll(['uid', 'initialized', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'initialized', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == uid &&
+        data.initialized is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == uid &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 120 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPreferences(data, uid) {
+      return data.keys().hasAll(['uid', 'theme', 'activeSheet', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'theme', 'activeSheet', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == uid &&
+        data.theme is string &&
+        data.theme.size() >= 4 &&
+        data.theme.size() <= 10 &&
+        (data.theme == 'dark' || data.theme == 'light') &&
+        data.activeSheet is int &&
+        data.activeSheet >= 1 &&
+        data.activeSheet <= 8 &&
+        data.clientUpdatedAt is int &&
+        data.clientUpdatedAt >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserSheet(data, uid, sheetId) {
+      return data.keys().hasAll(['uid', 'sheetId', 'sheetData', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'sheetId', 'sheetData', 'clientUpdatedAt', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.uid == uid &&
+        isValidSheetId(data.sheetId) &&
+        data.sheetId == sheetId &&
+        data.sheetData is map &&
+        data.sheetData.keys().size() <= 40 &&
+        data.clientUpdatedAt is int &&
+        data.clientUpdatedAt >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // COLLECTION: /users/{uid}
+    // =========================================================================
+    match /users/{uid} {
+      allow get: if isOwner(uid) &&
+        isValidId(uid) &&
+        (resource == null || existing().uid == request.auth.uid);
+
+      allow list: if isOwner(uid) &&
+        existing().uid == request.auth.uid;
+
+      allow create: if isOwner(uid) &&
+        isValidId(uid) &&
+        isValidUserWorkspace(incoming(), uid) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isOwner(uid) &&
+        isValidId(uid) &&
+        isValidUserWorkspace(incoming(), uid) &&
+        existing().uid == request.auth.uid &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['initialized', 'updatedAt']);
+
+      allow delete: if isOwner(uid) &&
+        isValidId(uid) &&
+        existing().uid == request.auth.uid;
+
+      // =======================================================================
+      // SUBCOLLECTION: /users/{uid}/profile/{profileId}
+      // =======================================================================
+      match /profile/{profileId} {
+        allow get: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(profileId) &&
+          (resource == null || (existing().uid == request.auth.uid && isParentWorkspaceOwner(uid)));
+
+        allow list: if isOwner(uid) &&
+          existing().uid == request.auth.uid;
+
+        allow create: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(profileId) &&
+          isValidUserProfile(incoming(), uid) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentWorkspaceOwner(uid);
+
+        allow update: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(profileId) &&
+          isValidUserProfile(incoming(), uid) &&
+          existing().uid == request.auth.uid &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email', 'updatedAt']) &&
+          isParentWorkspaceOwner(uid);
+
+        allow delete: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(profileId) &&
+          existing().uid == request.auth.uid &&
+          isParentWorkspaceOwner(uid);
+      }
+
+      // =======================================================================
+      // SUBCOLLECTION: /users/{uid}/preferences/{prefId}
+      // =======================================================================
+      match /preferences/{prefId} {
+        allow get: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(prefId) &&
+          (resource == null || (existing().uid == request.auth.uid && isParentWorkspaceOwner(uid)));
+
+        allow list: if isOwner(uid) &&
+          existing().uid == request.auth.uid;
+
+        allow create: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(prefId) &&
+          isValidUserPreferences(incoming(), uid) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentWorkspaceOwner(uid);
+
+        allow update: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(prefId) &&
+          isValidUserPreferences(incoming(), uid) &&
+          existing().uid == request.auth.uid &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'activeSheet', 'clientUpdatedAt', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'clientUpdatedAt', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['activeSheet', 'clientUpdatedAt', 'updatedAt'])
+          ) &&
+          isParentWorkspaceOwner(uid);
+
+        allow delete: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidId(prefId) &&
+          existing().uid == request.auth.uid &&
+          isParentWorkspaceOwner(uid);
+      }
+
+      // =======================================================================
+      // SUBCOLLECTION: /users/{uid}/sheets/{sheetId}
+      // =======================================================================
+      match /sheets/{sheetId} {
+        allow get: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidSheetId(sheetId) &&
+          (resource == null || (existing().uid == request.auth.uid && isParentWorkspaceOwner(uid)));
+
+        allow list: if isOwner(uid) &&
+          existing().uid == request.auth.uid;
+
+        allow create: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidSheetId(sheetId) &&
+          isValidUserSheet(incoming(), uid, sheetId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentWorkspaceOwner(uid);
+
+        allow update: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidSheetId(sheetId) &&
+          isValidUserSheet(incoming(), uid, sheetId) &&
+          existing().uid == request.auth.uid &&
+          incoming().uid == existing().uid &&
+          incoming().sheetId == existing().sheetId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['sheetData', 'clientUpdatedAt', 'updatedAt']) &&
+          isParentWorkspaceOwner(uid);
+
+        allow delete: if isOwner(uid) &&
+          isValidId(uid) &&
+          isValidSheetId(sheetId) &&
+          existing().uid == request.auth.uid &&
+          isParentWorkspaceOwner(uid);
+      }
+    }
+  }
+}

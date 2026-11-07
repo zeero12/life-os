@@ -1,0 +1,185 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Root workspace metadata document for an authenticated user at /users/{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated user's Firebase UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "initialized": {
+          "type": "boolean",
+          "description": "Whether the 8-sheet workspace has completed initial setup."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of workspace creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last workspace update."
+        }
+      },
+      "required": ["uid", "initialized", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile document stored at /users/{uid}/profile/{profileId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated user's Firebase UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name or display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "User's registered email address.",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User UI preferences stored at /users/{uid}/preferences/{prefId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated user's Firebase UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "description": "Selected theme mode.",
+          "enum": ["dark", "light"],
+          "minLength": 4,
+          "maxLength": 10
+        },
+        "activeSheet": {
+          "type": "integer",
+          "description": "Active sheet index from 1 to 8."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Client epoch milliseconds for conflict resolution."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": ["uid", "theme", "activeSheet", "clientUpdatedAt", "createdAt", "updatedAt"]
+    },
+    "UserSheet": {
+      "title": "UserSheet",
+      "description": "Individual planning sheet document stored at /users/{uid}/sheets/{sheetId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated user's Firebase UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sheetId": {
+          "type": "string",
+          "description": "Canonical sheet identifier.",
+          "enum": [
+            "sheet1_values",
+            "sheet2_goals",
+            "sheet3_milestones",
+            "sheet4_weekly_tasks",
+            "sheet5_nightly_sessions",
+            "sheet6_streaks",
+            "sheet7_anti_goals",
+            "sheet8_sacrifices"
+          ],
+          "minLength": 12,
+          "maxLength": 32
+        },
+        "sheetData": {
+          "type": "object",
+          "description": "Structured map containing the sheet's records."
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Client epoch milliseconds for conflict resolution."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sheet was initialized."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the sheet was last updated."
+        }
+      },
+      "required": ["uid", "sheetId", "sheetData", "clientUpdatedAt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserWorkspace"
+      },
+      "description": "Root workspace gate document per authenticated user."
+    },
+    "/users/{uid}/profile/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile metadata isolated under the user's UID."
+    },
+    "/users/{uid}/preferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "User theme and active sheet preferences."
+    },
+    "/users/{uid}/sheets/{sheetId}": {
+      "schema": {
+        "$ref": "#/entities/UserSheet"
+      },
+      "description": "The 8 planning sheets (sheet1_values through sheet8_sacrifices) isolated under the user's UID."
+    }
+  }
+}

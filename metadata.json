@@ -1,0 +1,6 @@
+{
+  "name": "Life Focus OS",
+  "description": "A personal productivity command center based on an 8-sheet hierarchical planning system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

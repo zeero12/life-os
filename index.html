@@ -771,12 +771,76 @@
       margin-bottom: 1.5rem;
     }
 
-    /* Sheet 7 & 8: Anti-Goals & Sacrifices */
+    /* Sheet 7: Anti-Goals Table (Matching Values Sheet styling with full-width textboxes) */
+    .antigoals-sheet-container {
+      margin-bottom: 2rem;
+    }
+
+    .antigoals-sheet-container table.values-table th.antigoal-num-th,
+    .antigoals-sheet-container table.values-table td.antigoal-num-cell {
+      width: 70px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .antigoals-sheet-container table.values-table td.antigoal-action-cell {
+      width: 75px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .antigoals-sheet-container textarea {
+      width: 100% !important;
+      min-width: 100%;
+      min-height: 72px;
+      resize: vertical;
+      line-height: 1.45;
+      border-color: rgba(239, 68, 68, 0.28);
+      font-size: 0.9rem;
+    }
+
+    .antigoals-sheet-container textarea:focus {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    }
+
+    .antigoal-del-btn,
+    .antigoal-mobile-del-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .antigoal-mobile-header {
+      display: none;
+    }
+
+    /* Fallback / Card compatibility */
     .antigoal-card {
       display: flex;
       align-items: flex-start;
       gap: 1rem;
       border-left: 3px solid var(--danger);
+      width: 100%;
+    }
+
+    .antigoal-textarea-wrap {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .antigoal-textarea-wrap textarea {
+      width: 100% !important;
+      min-width: 100%;
+      display: block;
     }
 
     .sacrifice-grid {
@@ -1817,7 +1881,56 @@
         font-size: 0.72rem;
       }
 
-      /* Sheet 7: Anti-Goal Mobile Card Stacking */
+      /* Sheet 7: Anti-Goal Mobile Table Stacking */
+      .antigoals-sheet-container tbody tr {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--danger);
+        border-radius: 10px;
+        padding: 0.9rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .antigoals-sheet-container .antigoal-mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: 0.25rem;
+      }
+
+      .antigoals-sheet-container .antigoal-mobile-header .antigoal-mobile-tag {
+        font-family: var(--font-mono);
+        color: var(--danger);
+        font-weight: 700;
+        font-size: 0.88rem;
+        letter-spacing: 0.05em;
+      }
+
+      .antigoals-sheet-container .desktop-only-antigoal-num,
+      .antigoals-sheet-container .desktop-only-antigoal-action {
+        display: none !important;
+      }
+
+      .antigoals-sheet-container tbody td.antigoal-textarea-cell {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+        width: 100% !important;
+      }
+
+      .antigoals-sheet-container tbody td.antigoal-num-cell {
+        display: block;
+        padding: 0;
+        border-bottom: none;
+        width: 100% !important;
+        text-align: left;
+      }
+
       .antigoal-card {
         flex-wrap: wrap;
         gap: 0.6rem;
@@ -4986,26 +5099,63 @@
           </div>
         ` : ''}
 
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
-          ${sheet7AntiGoals.map((text, idx) => `
-            <div class="card antigoal-card">
-              <span class="antigoal-num" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--danger); font-weight: 700; padding-top: 0.5rem;">
-                #${String(idx + 1).padStart(2, '0')}
-              </span>
-              <div class="antigoal-textarea-wrap">
-                <textarea 
-                  rows="2" 
-                  style="border-color: rgba(239, 68, 68, 0.25); font-size: 0.9rem;"
-                  onchange="updateAntiGoal(${idx}, this.value)"
-                >${escapeHtml(text)}</textarea>
-              </div>
-              <button class="btn btn-sm btn-danger antigoal-del-btn" onclick="deleteAntiGoal(${idx})" title="Delete anti-goal" style="margin-top: 0.4rem;">
-                &times;
-              </button>
-            </div>
-          `).join('')}
+        <div class="table-container values-sheet-container antigoals-sheet-container">
+          <table class="values-table">
+            <thead>
+              <tr>
+                <th class="antigoal-num-th">#</th>
+                <th>Anti-Goal (Worst Nightmare Scenario)</th>
+                <th style="width: 75px; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sheet7AntiGoals.length === 0 ? `
+                <tr>
+                  <td colspan="3" style="text-align: center; padding: 2.5rem 1rem; color: var(--text-dim);">
+                    No anti-goals added yet. Click "+ Add Anti-Goal" above to define your nightmare scenarios.
+                  </td>
+                </tr>
+              ` : sheet7AntiGoals.map((text, idx) => `
+                <tr class="antigoal-table-row">
+                  <td class="decl-num-cell antigoal-num-cell" style="font-family: var(--font-mono); color: var(--danger); font-weight: 700; font-size: 0.95rem; vertical-align: middle;">
+                    <div class="antigoal-mobile-header">
+                      <span class="antigoal-mobile-tag">ANTI-GOAL #${String(idx + 1).padStart(2, '0')}</span>
+                      <button class="btn btn-sm btn-danger antigoal-mobile-del-btn" onclick="deleteAntiGoal(${idx})" title="Delete anti-goal" aria-label="Delete anti-goal #${idx + 1}">
+                        &times;
+                      </button>
+                    </div>
+                    <span class="desktop-only-antigoal-num">#${String(idx + 1).padStart(2, '0')}</span>
+                  </td>
+                  <td class="antigoal-textarea-cell">
+                    <textarea 
+                      id="s7-anti-${idx}" 
+                      placeholder="Describe your worst-case failure state in visceral, present tense..." 
+                      oninput="debounceAutoSaveSheet7(${idx}, this.value)"
+                      onchange="updateAntiGoal(${idx}, this.value)"
+                    >${escapeHtml(text)}</textarea>
+                  </td>
+                  <td class="antigoal-action-cell desktop-only-antigoal-action">
+                    <button class="btn btn-sm btn-danger antigoal-del-btn" onclick="deleteAntiGoal(${idx})" title="Delete anti-goal" aria-label="Delete anti-goal #${idx + 1}">
+                      &times;
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
       `;
+    }
+
+    let s7DebounceTimer = null;
+    function debounceAutoSaveSheet7(idx, text) {
+      if (sheet7AntiGoals[idx] !== undefined) {
+        sheet7AntiGoals[idx] = text;
+        clearTimeout(s7DebounceTimer);
+        s7DebounceTimer = setTimeout(() => {
+          saveData(STORAGE_KEYS.sheet7, sheet7AntiGoals);
+        }, 400);
+      }
     }
 
     function addNewAntiGoal() {
@@ -5020,9 +5170,10 @@
     }
 
     function updateAntiGoal(idx, value) {
-      sheet7AntiGoals[idx] = value;
-      saveData(STORAGE_KEYS.sheet7, sheet7AntiGoals);
-      showToast("Anti-goal updated");
+      if (sheet7AntiGoals[idx] !== undefined) {
+        sheet7AntiGoals[idx] = value;
+        saveData(STORAGE_KEYS.sheet7, sheet7AntiGoals);
+      }
     }
 
     function deleteAntiGoal(idx) {

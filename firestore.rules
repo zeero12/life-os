@@ -41,7 +41,8 @@ service cloud.firestore {
           sheetId == 'sheet5_nightly_sessions' ||
           sheetId == 'sheet6_streaks' ||
           sheetId == 'sheet7_anti_goals' ||
-          sheetId == 'sheet8_sacrifices'
+          sheetId == 'sheet8_sacrifices' ||
+          sheetId == 'sheet9_not_to_do'
         );
     }
 
@@ -97,7 +98,7 @@ service cloud.firestore {
         (data.theme == 'dark' || data.theme == 'light') &&
         data.activeSheet is int &&
         data.activeSheet >= 1 &&
-        data.activeSheet <= 8 &&
+        data.activeSheet <= 9 &&
         data.clientUpdatedAt is int &&
         data.clientUpdatedAt >= 0 &&
         data.createdAt is timestamp &&

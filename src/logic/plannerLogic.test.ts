@@ -143,6 +143,7 @@ test('validateImportData validates proper Life Focus OS backup structures', () =
   assert.equal(validateImportData({ randomKey: 123 }), false);
   assert.equal(validateImportData({ lifefocusOS_sheet1: [] }), true);
   assert.equal(validateImportData({ lifefocusOS_sheet2: [] }), true);
+  assert.equal(validateImportData({ lifefocusOS_sheet9_not_to_do: [] }), true);
 });
 
 test('minutesToHoursAndMins and hoursAndMinsToMinutes convert correctly', () => {

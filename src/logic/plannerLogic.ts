@@ -200,6 +200,14 @@ export function calculateMonthStreakStats(
   };
 }
 
+export interface NotToDoItem {
+  id: string;
+  behavior: string;
+  category: 'Digital & Attention' | 'Work & Habits' | 'Energy & Health' | 'Mindset & Ego' | 'Relationships' | string;
+  replacement: string;
+  active: boolean;
+}
+
 /**
  * Validates import JSON object to ensure it has valid Life Focus OS structure
  */
@@ -215,6 +223,7 @@ export function validateImportData(data: unknown): boolean {
     'lifefocusOS_sheet6_streak',
     'lifefocusOS_sheet7_antigoals',
     'lifefocusOS_sheet8_sacrifices',
+    'lifefocusOS_sheet9_not_to_do',
   ];
   return validKeys.some((k) => k in obj);
 }

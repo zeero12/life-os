@@ -849,6 +849,190 @@
       gap: 1.5rem;
     }
 
+    /* Bonus Sheet: Not-To-Do List */
+    .sidebar-bonus-divider {
+      margin-top: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .nav-item.nav-bonus-item .sheet-num {
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+    }
+
+    .nav-badge-bonus {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--gold-primary);
+    }
+
+    .mobile-sheet-card-btn.mobile-bonus-card {
+      grid-column: 1 / -1;
+      flex-direction: column;
+      gap: 0.3rem;
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-card-elevated) 100%);
+    }
+
+    .nottodo-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .nottodo-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nottodo-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .nottodo-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .nottodo-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .nottodo-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nottodo-filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-heading);
+    }
+
+    .nottodo-filter-btn.active {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .nottodo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nottodo-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--danger);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nottodo-item-card.paused {
+      border-left-color: var(--text-dim);
+      opacity: 0.68;
+    }
+
+    .nottodo-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nottodo-item-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nottodo-num-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--danger);
+      letter-spacing: 0.04em;
+    }
+
+    .nottodo-item-card.paused .nottodo-num-badge {
+      color: var(--text-dim);
+    }
+
+    .nottodo-status-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nottodo-status-btn.enforced {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--danger);
+    }
+
+    .nottodo-status-btn.paused {
+      background: var(--bg-row-hover);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+    }
+
+    .nottodo-behavior-textarea {
+      width: 100% !important;
+      min-width: 100%;
+      min-height: 66px;
+      border-color: rgba(239, 68, 68, 0.28);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .nottodo-behavior-textarea:focus {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+    }
+
+    .nottodo-meta-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
     /* Form Controls */
     label {
       display: block;
@@ -1936,6 +2120,25 @@
         gap: 0.6rem;
       }
 
+      /* Bonus Sheet: Not-To-Do Mobile Stacking */
+      .nottodo-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+
+      .nottodo-stats-grid .nottodo-stat-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .nottodo-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .nottodo-item-card {
+        padding: 0.95rem;
+      }
+
       /* Modals & Dialogs on Mobile */
       .modal-overlay {
         padding: 0.65rem;
@@ -2532,6 +2735,19 @@
         <span class="nav-badge">Mindset</span>
       </button>
 
+      <div class="sidebar-section-title sidebar-bonus-divider">
+        <span>Bonus Sheet</span>
+        <span>Extra</span>
+      </div>
+
+      <button class="nav-item nav-bonus-item" id="nav-btn-9" onclick="navigateSheet(9)">
+        <div class="nav-left">
+          <span class="sheet-num">★</span>
+          <span>Not-To-Do List</span>
+        </div>
+        <span class="nav-badge nav-badge-bonus">Bonus</span>
+      </button>
+
       <div style="margin-top: auto; padding: 1rem 0.5rem; border-top: 1px solid var(--border-subtle);">
         <div style="font-size: 0.72rem; color: var(--text-dim); display: flex; align-items: center; gap: 0.5rem;">
           <span id="storage-status-dot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px rgba(16,185,129,0.4);"></span>
@@ -2575,19 +2791,19 @@
       </button>
 
       <button type="button" class="mobile-nav-tab" id="mobile-all-sheets-btn" onclick="openMobileSheetsDrawer()" aria-haspopup="dialog" aria-expanded="false">
-        <span class="mobile-nav-num" id="mobile-all-sheets-badge">01–08</span>
+        <span class="mobile-nav-num" id="mobile-all-sheets-badge">01–08+</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         <span class="mobile-nav-label" id="mobile-all-sheets-label">All Sheets</span>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile All-8-Sheets Bottom Drawer -->
+  <!-- Mobile All-Sheets Bottom Drawer -->
   <div class="mobile-drawer-overlay" id="mobile-sheets-drawer-overlay" onclick="handleDrawerBackdropClick(event, 'mobile-sheets-drawer-overlay')" role="dialog" aria-modal="true" aria-labelledby="mobile-sheets-drawer-title">
     <div class="mobile-drawer-sheet" onclick="event.stopPropagation()">
       <div class="mobile-drawer-handle" aria-hidden="true"></div>
       <div class="mobile-drawer-header">
-        <div class="mobile-drawer-title" id="mobile-sheets-drawer-title">All Planning Sheets (01–08)</div>
+        <div class="mobile-drawer-title" id="mobile-sheets-drawer-title">All Planning Sheets (01–08 + Bonus)</div>
         <button type="button" class="btn btn-sm" onclick="closeMobileSheetsDrawer()" aria-label="Close sheets drawer">&times; Close</button>
       </div>
       <div class="mobile-sheets-grid">
@@ -2653,6 +2869,14 @@
             <span class="mobile-sheet-card-freq">Mindset</span>
           </div>
           <div class="mobile-sheet-card-name">Sacrifice Sheet</div>
+        </button>
+
+        <button type="button" class="mobile-sheet-card-btn mobile-bonus-card" id="mob-btn-9" onclick="selectSheetFromMobileDrawer(9)">
+          <div class="mobile-sheet-card-top" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <span class="mobile-sheet-card-num" style="color: var(--gold-primary);">★ BONUS SHEET</span>
+            <span class="mobile-sheet-card-freq">Daily Guardrails</span>
+          </div>
+          <div class="mobile-sheet-card-name">Not-To-Do List</div>
         </button>
       </div>
     </div>
@@ -2818,6 +3042,7 @@
       sheet6: 'lifefocusOS_sheet6_streak',
       sheet7: 'lifefocusOS_sheet7_antigoals',
       sheet8: 'lifefocusOS_sheet8_sacrifices',
+      sheet9: 'lifefocusOS_sheet9_not_to_do',
       activeSheet: 'lifefocusOS_active_sheet',
       theme: 'lifefocusOS_theme'
     };
@@ -2965,6 +3190,52 @@
       ]
     };
 
+    const NOT_TO_DO_CATEGORIES = [
+      'Digital & Attention',
+      'Work & Habits',
+      'Energy & Health',
+      'Mindset & Ego',
+      'Relationships'
+    ];
+
+    const DEFAULT_SHEET9_NOT_TO_DO = [
+      {
+        id: 'ntd-1',
+        behavior: "Do not check phone, messages, or news feeds during the first 60 minutes after waking.",
+        category: "Digital & Attention",
+        replacement: "Keep phone outside the bedroom; hydrate and enter morning deep focus immediately.",
+        active: true
+      },
+      {
+        id: 'ntd-2',
+        behavior: "Do not switch browser tabs or open email while inside a scheduled Deep Work block.",
+        category: "Work & Habits",
+        replacement: "Capture stray thoughts on paper and process inbox only during scheduled shallow blocks.",
+        active: true
+      },
+      {
+        id: 'ntd-3',
+        behavior: "Do not say 'yes' immediately to unscheduled meetings, favors, or low-leverage requests.",
+        category: "Work & Habits",
+        replacement: "Default to 'Let me check my weekly priorities and get back to you' or politely decline.",
+        active: true
+      },
+      {
+        id: 'ntd-4',
+        behavior: "Do not consume heavy screens, caffeine, or work stress within 90 minutes of bedtime.",
+        category: "Energy & Health",
+        replacement: "Wind down with dim lighting, light reading, and complete tomorrow's Nightly Session early.",
+        active: true
+      },
+      {
+        id: 'ntd-5',
+        behavior: "Do not complain, gossip, or compare my daily progress against curated highlight reels.",
+        category: "Mindset & Ego",
+        replacement: "Redirect energy to controllable inputs, personal values, and the next milestone rung.",
+        active: true
+      }
+    ];
+
     /* ==========================================================================
        2. STATE STORE, THEME & PERSISTENCE
        ========================================================================== */
@@ -2990,7 +3261,8 @@
       [STORAGE_KEYS.sheet5]: 'sheet5',
       [STORAGE_KEYS.sheet6]: 'sheet6',
       [STORAGE_KEYS.sheet7]: 'sheet7',
-      [STORAGE_KEYS.sheet8]: 'sheet8'
+      [STORAGE_KEYS.sheet8]: 'sheet8',
+      [STORAGE_KEYS.sheet9]: 'sheet9'
     };
 
     function saveData(key, value, immediateFlush) {
@@ -3010,6 +3282,8 @@
     let sheet6Streak = generateSeedStreakData();
     let sheet7AntiGoals = cloneDeep(DEFAULT_SHEET7_ANTIGOALS);
     let sheet8Sacrifices = cloneDeep(DEFAULT_SHEET8_SACRIFICES);
+    let sheet9NotToDo = cloneDeep(DEFAULT_SHEET9_NOT_TO_DO);
+    let sheet9FilterCategory = 'All';
 
     // Ensure at least one goal is marked as Primary Goal if goals exist
     function ensurePrimaryGoalExists(persistIfChanged) {
@@ -3239,7 +3513,8 @@
       5: 'Nightly',
       6: 'Streak',
       7: 'Anti-Goal',
-      8: 'Sacrifice'
+      8: 'Sacrifice',
+      9: 'Not-To-Do'
     };
 
     function navigateSheet(sheetNum, skipCloudMetaSync) {
@@ -3249,7 +3524,7 @@
       }
 
       // Update sidebar desktop buttons & mobile All-Sheets drawer buttons
-      for (let i = 1; i <= 8; i++) {
+      for (let i = 1; i <= 9; i++) {
         const btn = document.getElementById(`nav-btn-${i}`);
         if (btn) {
           if (i === sheetNum) btn.classList.add('active');
@@ -3279,11 +3554,11 @@
       if (allSheetsBtn) {
         if (isSecondarySheet) {
           allSheetsBtn.classList.add('active');
-          if (allSheetsBadge) allSheetsBadge.textContent = `0${sheetNum}`;
+          if (allSheetsBadge) allSheetsBadge.textContent = sheetNum === 9 ? 'BONUS' : `0${sheetNum}`;
           if (allSheetsLabel) allSheetsLabel.textContent = MOBILE_SHORT_NAMES[sheetNum] || 'All Sheets';
         } else {
           allSheetsBtn.classList.remove('active');
-          if (allSheetsBadge) allSheetsBadge.textContent = '01–08';
+          if (allSheetsBadge) allSheetsBadge.textContent = '01–08+';
           if (allSheetsLabel) allSheetsLabel.textContent = 'All Sheets';
         }
       }
@@ -3303,6 +3578,7 @@
         case 6: renderSheet6(container); break;
         case 7: renderSheet7(container); break;
         case 8: renderSheet8(container); break;
+        case 9: renderSheet9(container); break;
         default: renderSheet1(container);
       }
     }
@@ -5284,7 +5560,225 @@
     }
 
     /* ==========================================================================
-       CONFRONTATION MODAL LOGIC (Sheets 1, 7 & 8)
+       BONUS SHEET — NOT-TO-DO LIST (Daily Guardrails)
+       ========================================================================== */
+    function renderSheet9(container) {
+      const items = Array.isArray(sheet9NotToDo) ? sheet9NotToDo : [];
+      const activeCount = items.filter(it => it.active !== false).length;
+      const distinctCats = new Set(items.filter(it => it.active !== false).map(it => it.category || 'Work & Habits')).size;
+      const isMaxItems = items.length >= 50;
+
+      const filteredItems = sheet9FilterCategory === 'All'
+        ? items
+        : items.filter(it => (it.category || 'Work & Habits') === sheet9FilterCategory);
+
+      container.innerHTML = `
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-meta">
+              <span class="sheet-tag">★ BONUS SHEET</span>
+              <span class="sheet-frequency">Frequency: Daily Guardrails</span>
+            </div>
+            <h1 class="sheet-title">Not-To-Do List</h1>
+            <p class="sheet-desc">
+              Clarity by subtraction. Define the specific habits, distractions, and low-leverage traps you strictly refuse to do—along with your replacement protocol when temptation hits.
+            </p>
+          </div>
+          <div class="sheet-header-actions">
+            <button class="btn btn-gold" onclick="openNotToDoConfrontationModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              ⚡ Read Before Session
+            </button>
+            <button
+              class="btn btn-sm"
+              onclick="addNotToDoItem()"
+              ${isMaxItems ? 'disabled' : ''}
+              title="${isMaxItems ? 'Maximum 50 Not-To-Do items reached' : 'Add a new Not-To-Do guardrail'}"
+            >
+              + Add Not-To-Do (${items.length}/50)
+            </button>
+          </div>
+        </div>
+
+        <div class="nottodo-stats-grid">
+          <div class="nottodo-stat-card">
+            <span class="nottodo-stat-label">Active Guardrails</span>
+            <span class="nottodo-stat-value" style="color: var(--danger);">${activeCount}</span>
+          </div>
+          <div class="nottodo-stat-card">
+            <span class="nottodo-stat-label">Total Rules</span>
+            <span class="nottodo-stat-value">${items.length}</span>
+          </div>
+          <div class="nottodo-stat-card">
+            <span class="nottodo-stat-label">Life Areas Protected</span>
+            <span class="nottodo-stat-value" style="color: var(--gold-primary);">${distinctCats} / ${NOT_TO_DO_CATEGORIES.length}</span>
+          </div>
+        </div>
+
+        <div class="nottodo-filter-bar" role="tablist" aria-label="Filter Not-To-Do by Category">
+          <button
+            type="button"
+            class="nottodo-filter-btn ${sheet9FilterCategory === 'All' ? 'active' : ''}"
+            onclick="setNotToDoFilter('All')"
+          >
+            All (${items.length})
+          </button>
+          ${NOT_TO_DO_CATEGORIES.map(cat => {
+            const count = items.filter(it => (it.category || 'Work & Habits') === cat).length;
+            return `
+              <button
+                type="button"
+                class="nottodo-filter-btn ${sheet9FilterCategory === cat ? 'active' : ''}"
+                onclick="setNotToDoFilter('${escapeHtml(cat)}')"
+              >
+                ${escapeHtml(cat)} (${count})
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${filteredItems.length === 0 ? `
+          <div class="card" style="text-align: center; padding: 2.5rem 1.25rem; color: var(--text-dim);">
+            ${items.length === 0
+              ? 'No Not-To-Do rules defined yet. Click "+ Add Not-To-Do" above to establish your first boundary.'
+              : `No rules in "${escapeHtml(sheet9FilterCategory)}" yet. Switch to "All" or add a new rule in this category.`}
+          </div>
+        ` : `
+          <div class="nottodo-list">
+            ${filteredItems.map((item, visibleIdx) => {
+              const isActive = item.active !== false;
+              const safeId = escapeHtml(item.id);
+              return `
+                <div class="nottodo-item-card ${isActive ? '' : 'paused'}">
+                  <div class="nottodo-item-header">
+                    <div class="nottodo-item-header-left">
+                      <span class="nottodo-num-badge">#${String(visibleIdx + 1).padStart(2, '0')}</span>
+                      <button
+                        type="button"
+                        class="nottodo-status-btn ${isActive ? 'enforced' : 'paused'}"
+                        onclick="toggleNotToDoActive('${safeId}')"
+                        title="Toggle whether this guardrail is actively enforced"
+                      >
+                        ${isActive ? '● Enforced' : '○ Paused'}
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-danger antigoal-del-btn"
+                      onclick="deleteNotToDoItem('${safeId}')"
+                      title="Delete Not-To-Do rule"
+                      aria-label="Delete Not-To-Do rule #${visibleIdx + 1}"
+                    >
+                      &times;
+                    </button>
+                  </div>
+
+                  <div>
+                    <label for="s9-behavior-${safeId}">Never Do (Forbidden Habit / Trap)</label>
+                    <textarea
+                      id="s9-behavior-${safeId}"
+                      class="nottodo-behavior-textarea"
+                      placeholder="Write a clear, specific behavior you refuse to do..."
+                      oninput="debounceAutoSaveSheet9('${safeId}', 'behavior', this.value)"
+                      onchange="updateNotToDoItem('${safeId}', 'behavior', this.value)"
+                    >${escapeHtml(item.behavior || '')}</textarea>
+                  </div>
+
+                  <div class="nottodo-meta-grid">
+                    <div>
+                      <label for="s9-cat-${safeId}">Category</label>
+                      <select
+                        id="s9-cat-${safeId}"
+                        onchange="updateNotToDoItem('${safeId}', 'category', this.value, true)"
+                      >
+                        ${NOT_TO_DO_CATEGORIES.map(cat => `
+                          <option value="${escapeHtml(cat)}" ${(item.category || 'Work & Habits') === cat ? 'selected' : ''}>
+                            ${escapeHtml(cat)}
+                          </option>
+                        `).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label for="s9-rep-${safeId}">Instead, Do This (Replacement Protocol)</label>
+                      <input
+                        id="s9-rep-${safeId}"
+                        type="text"
+                        value="${escapeHtml(item.replacement || '')}"
+                        placeholder="What constructive action replaces this habit when triggered?"
+                        oninput="debounceAutoSaveSheet9('${safeId}', 'replacement', this.value)"
+                        onchange="updateNotToDoItem('${safeId}', 'replacement', this.value)"
+                      />
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function setNotToDoFilter(category) {
+      sheet9FilterCategory = category || 'All';
+      renderActiveSheet();
+    }
+
+    function addNotToDoItem() {
+      if (!Array.isArray(sheet9NotToDo)) sheet9NotToDo = [];
+      if (sheet9NotToDo.length >= 50) {
+        showToast("Maximum 50 Not-To-Do rules reached.");
+        return;
+      }
+      const defaultCat = sheet9FilterCategory !== 'All' ? sheet9FilterCategory : 'Digital & Attention';
+      sheet9NotToDo.unshift({
+        id: 'ntd-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        behavior: "",
+        category: defaultCat,
+        replacement: "",
+        active: true
+      });
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      renderActiveSheet();
+      showToast("Not-To-Do rule added");
+    }
+
+    let s9DebounceTimer = null;
+    function debounceAutoSaveSheet9(id, field, value) {
+      const target = (sheet9NotToDo || []).find(item => item.id === id);
+      if (!target) return;
+      target[field] = value;
+      clearTimeout(s9DebounceTimer);
+      s9DebounceTimer = setTimeout(() => {
+        saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      }, 400);
+    }
+
+    function updateNotToDoItem(id, field, value, shouldRerender) {
+      const target = (sheet9NotToDo || []).find(item => item.id === id);
+      if (!target) return;
+      target[field] = value;
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      if (shouldRerender) renderActiveSheet();
+    }
+
+    function toggleNotToDoActive(id) {
+      const target = (sheet9NotToDo || []).find(item => item.id === id);
+      if (!target) return;
+      target.active = target.active === false ? true : false;
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      renderActiveSheet();
+      showToast(target.active ? "Guardrail enforced" : "Guardrail paused");
+    }
+
+    function deleteNotToDoItem(id) {
+      sheet9NotToDo = (sheet9NotToDo || []).filter(item => item.id !== id);
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      renderActiveSheet();
+      showToast("Not-To-Do rule deleted");
+    }
+
+    /* ==========================================================================
+       CONFRONTATION MODAL LOGIC (Sheets 1, 7, 8 & Bonus Sheet)
        ========================================================================== */
     let modalStatements = [];
     let modalCurrentIdx = 0;
@@ -5342,6 +5836,27 @@
       modalStatements = items;
       modalCurrentIdx = 0;
       modalTypeTitle = "SACRIFICE & NON-NEGOTIABLE CONFRONTATION";
+      renderModalStep();
+      document.getElementById('confrontation-modal').classList.add('active');
+      syncBodyModalScrollLock();
+    }
+
+    function openNotToDoConfrontationModal() {
+      const activeRules = (sheet9NotToDo || [])
+        .filter(item => item && item.active !== false && String(item.behavior || '').trim().length > 0);
+
+      if (activeRules.length === 0) {
+        showToast("Add at least one active Not-To-Do rule to read before session.");
+        return;
+      }
+
+      modalStatements = activeRules.map(item => {
+        const ruleText = stripOuterQuotes(item.behavior);
+        const repText = stripOuterQuotes(item.replacement || '');
+        return repText ? `${ruleText} — Instead: ${repText}` : ruleText;
+      });
+      modalCurrentIdx = 0;
+      modalTypeTitle = "NOT-TO-DO GUARDRAILS";
       renderModalStep();
       document.getElementById('confrontation-modal').classList.add('active');
       syncBodyModalScrollLock();
@@ -5417,7 +5932,8 @@
         [STORAGE_KEYS.sheet5]: sheet5Sessions,
         [STORAGE_KEYS.sheet6]: sheet6Streak,
         [STORAGE_KEYS.sheet7]: sheet7AntiGoals,
-        [STORAGE_KEYS.sheet8]: sheet8Sacrifices
+        [STORAGE_KEYS.sheet8]: sheet8Sacrifices,
+        [STORAGE_KEYS.sheet9]: sheet9NotToDo
       };
 
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
@@ -5445,7 +5961,8 @@
         STORAGE_KEYS.sheet5,
         STORAGE_KEYS.sheet6,
         STORAGE_KEYS.sheet7,
-        STORAGE_KEYS.sheet8
+        STORAGE_KEYS.sheet8,
+        STORAGE_KEYS.sheet9
       ];
       const hasAnySheet = sheetKeys.some((k) => k in parsed);
       if (!hasAnySheet) return false;
@@ -5458,6 +5975,7 @@
       if (parsed[STORAGE_KEYS.sheet6] && typeof parsed[STORAGE_KEYS.sheet6] !== 'object') return false;
       if (parsed[STORAGE_KEYS.sheet7] && !Array.isArray(parsed[STORAGE_KEYS.sheet7])) return false;
       if (parsed[STORAGE_KEYS.sheet8] && typeof parsed[STORAGE_KEYS.sheet8] !== 'object') return false;
+      if (parsed[STORAGE_KEYS.sheet9] && !Array.isArray(parsed[STORAGE_KEYS.sheet9])) return false;
       return true;
     }
 
@@ -5504,10 +6022,13 @@
               if (parsed[STORAGE_KEYS.sheet8] && typeof parsed[STORAGE_KEYS.sheet8] === 'object') {
                 sheet8Sacrifices = parsed[STORAGE_KEYS.sheet8];
               }
+              if (Array.isArray(parsed[STORAGE_KEYS.sheet9])) {
+                sheet9NotToDo = parsed[STORAGE_KEYS.sheet9].slice(0, 50);
+              }
               if (parsed.theme === 'light' || parsed.theme === 'dark') {
                 applyTheme(parsed.theme);
               }
-              if (parsed.activeSheet >= 1 && parsed.activeSheet <= 8) {
+              if (parsed.activeSheet >= 1 && parsed.activeSheet <= 9) {
                 currentSheet = parsed.activeSheet;
               }
 
@@ -5540,6 +6061,8 @@
           sheet6Streak = generateSeedStreakData();
           sheet7AntiGoals = cloneDeep(DEFAULT_SHEET7_ANTIGOALS);
           sheet8Sacrifices = cloneDeep(DEFAULT_SHEET8_SACRIFICES);
+          sheet9NotToDo = cloneDeep(DEFAULT_SHEET9_NOT_TO_DO);
+          sheet9FilterCategory = 'All';
 
           renderActiveSheet();
           if (typeof window.__saveAllToFirebaseNow === 'function') {
@@ -5868,7 +6391,8 @@
         sheet5: cloneDeep(DEFAULT_SHEET5_SESSIONS),
         sheet6: generateSeedStreakData(),
         sheet7: cloneDeep(DEFAULT_SHEET7_ANTIGOALS),
-        sheet8: cloneDeep(DEFAULT_SHEET8_SACRIFICES)
+        sheet8: cloneDeep(DEFAULT_SHEET8_SACRIFICES),
+        sheet9: cloneDeep(DEFAULT_SHEET9_NOT_TO_DO)
       };
     }
 
@@ -5882,6 +6406,8 @@
       sheet6Streak = fresh.sheet6;
       sheet7AntiGoals = fresh.sheet7;
       sheet8Sacrifices = fresh.sheet8;
+      sheet9NotToDo = fresh.sheet9;
+      sheet9FilterCategory = 'All';
       currentSheet = 1;
     }
 
@@ -5896,7 +6422,8 @@
         sheet5: sheet5Sessions,
         sheet6: sheet6Streak,
         sheet7: sheet7AntiGoals,
-        sheet8: sheet8Sacrifices
+        sheet8: sheet8Sacrifices,
+        sheet9: sheet9NotToDo
       };
     }
 
@@ -5921,7 +6448,8 @@
           STORAGE_KEYS.sheet5,
           STORAGE_KEYS.sheet6,
           STORAGE_KEYS.sheet7,
-          STORAGE_KEYS.sheet8
+          STORAGE_KEYS.sheet8,
+          STORAGE_KEYS.sheet9
         ];
 
         let hasValidSheetData = false;
@@ -5950,7 +6478,7 @@
 
         return {
           theme: rawTheme === 'light' ? 'light' : 'dark',
-          activeSheet: rawActiveSheet >= 1 && rawActiveSheet <= 8 ? rawActiveSheet : 1,
+          activeSheet: rawActiveSheet >= 1 && rawActiveSheet <= 9 ? rawActiveSheet : 1,
           sheet1: Array.isArray(parsedSheets[STORAGE_KEYS.sheet1]) ? parsedSheets[STORAGE_KEYS.sheet1] : defaults.sheet1,
           sheet2: Array.isArray(parsedSheets[STORAGE_KEYS.sheet2]) ? parsedSheets[STORAGE_KEYS.sheet2].slice(0, 5) : defaults.sheet2,
           sheet3: Array.isArray(parsedSheets[STORAGE_KEYS.sheet3]) ? parsedSheets[STORAGE_KEYS.sheet3] : defaults.sheet3,
@@ -5958,7 +6486,8 @@
           sheet5: Array.isArray(parsedSheets[STORAGE_KEYS.sheet5]) ? parsedSheets[STORAGE_KEYS.sheet5] : defaults.sheet5,
           sheet6: parsedSheets[STORAGE_KEYS.sheet6] && typeof parsedSheets[STORAGE_KEYS.sheet6] === 'object' ? parsedSheets[STORAGE_KEYS.sheet6] : defaults.sheet6,
           sheet7: Array.isArray(parsedSheets[STORAGE_KEYS.sheet7]) ? parsedSheets[STORAGE_KEYS.sheet7].slice(0, 10) : defaults.sheet7,
-          sheet8: parsedSheets[STORAGE_KEYS.sheet8] && typeof parsedSheets[STORAGE_KEYS.sheet8] === 'object' ? parsedSheets[STORAGE_KEYS.sheet8] : defaults.sheet8
+          sheet8: parsedSheets[STORAGE_KEYS.sheet8] && typeof parsedSheets[STORAGE_KEYS.sheet8] === 'object' ? parsedSheets[STORAGE_KEYS.sheet8] : defaults.sheet8,
+          sheet9: Array.isArray(parsedSheets[STORAGE_KEYS.sheet9]) ? parsedSheets[STORAGE_KEYS.sheet9].slice(0, 50) : defaults.sheet9
         };
       } catch (err) {
         console.warn("Could not inspect localStorage for migration:", err);
@@ -5981,11 +6510,12 @@
         if (workbook.sheet6 && typeof workbook.sheet6 === 'object') sheet6Streak = workbook.sheet6;
         if (Array.isArray(workbook.sheet7)) sheet7AntiGoals = workbook.sheet7;
         if (workbook.sheet8 && typeof workbook.sheet8 === 'object') sheet8Sacrifices = workbook.sheet8;
+        if (Array.isArray(workbook.sheet9)) sheet9NotToDo = workbook.sheet9;
 
         if (workbook.theme === 'light' || workbook.theme === 'dark') {
           applyTheme(workbook.theme);
         }
-        if (workbook.activeSheet >= 1 && workbook.activeSheet <= 8) {
+        if (workbook.activeSheet >= 1 && workbook.activeSheet <= 9) {
           currentSheet = workbook.activeSheet;
         }
         navigateSheet(currentSheet, true);
@@ -6163,6 +6693,7 @@
         localStorage.removeItem(STORAGE_KEYS.sheet6);
         localStorage.removeItem(STORAGE_KEYS.sheet7);
         localStorage.removeItem(STORAGE_KEYS.sheet8);
+        localStorage.removeItem(STORAGE_KEYS.sheet9);
         localStorage.setItem('lifefocusOS_local_data_archived', 'true');
         showToast("Legacy local copy archived and cleared from device.");
       } catch (e) {

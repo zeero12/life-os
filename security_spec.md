@@ -9,11 +9,11 @@
    - Subcollections `/users/{uid}/profile/{profileId}`, `/users/{uid}/preferences/{prefId}`, and `/users/{uid}/sheets/{sheetId}` require the parent `/users/{uid}` document to exist and have `data.uid == request.auth.uid`.
 3. **Path Variable Hardening & ID Guard**:
    - `{uid}`, `{profileId}`, and `{prefId}` must match `^[a-zA-Z0-9_\-]+$` with length `1..128`.
-   - `{sheetId}` must be one of the 8 canonical sheet IDs (`sheet1_values` through `sheet8_sacrifices`) and strictly match `data.sheetId`.
+   - `{sheetId}` must be one of the 9 canonical sheet IDs (`sheet1_values` through `sheet8_sacrifices`, plus bonus `sheet9_not_to_do`) and strictly match `data.sheetId`.
 4. **Schema & Volumetric Bounds (Anti-Update-Gap & Denial-of-Wallet Guard)**:
    - `UserWorkspace`: `keys().hasOnly(['uid', 'initialized', 'createdAt', 'updatedAt'])`.
    - `UserProfile`: `keys().hasOnly(['uid', 'name', 'email', 'createdAt', 'updatedAt'])`, with `name` (1..120 chars) and `email` (3..254 chars).
-   - `UserPreferences`: `keys().hasOnly(['uid', 'theme', 'activeSheet', 'clientUpdatedAt', 'createdAt', 'updatedAt'])`, with `theme in ['dark', 'light']` and `1 <= activeSheet <= 8`.
+   - `UserPreferences`: `keys().hasOnly(['uid', 'theme', 'activeSheet', 'clientUpdatedAt', 'createdAt', 'updatedAt'])`, with `theme in ['dark', 'light']` and `1 <= activeSheet <= 9`.
    - `UserSheet`: `keys().hasOnly(['uid', 'sheetId', 'sheetData', 'clientUpdatedAt', 'createdAt', 'updatedAt'])`, with `sheetData is map` and `sheetData.keys().size() <= 40`.
 5. **Immutability & Temporal Integrity**:
    - `uid`, `sheetId`, and `createdAt` are strictly immutable on update.

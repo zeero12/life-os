@@ -87,7 +87,7 @@
         },
         "activeSheet": {
           "type": "integer",
-          "description": "Active sheet index from 1 to 8."
+          "description": "Active sheet index from 1 to 9 (1-8 core sheets, 9 bonus Not-To-Do List)."
         },
         "clientUpdatedAt": {
           "type": "integer",
@@ -129,7 +129,8 @@
             "sheet5_nightly_sessions",
             "sheet6_streaks",
             "sheet7_anti_goals",
-            "sheet8_sacrifices"
+            "sheet8_sacrifices",
+            "sheet9_not_to_do"
           ],
           "minLength": 12,
           "maxLength": 32
@@ -179,7 +180,7 @@
       "schema": {
         "$ref": "#/entities/UserSheet"
       },
-      "description": "The 8 planning sheets (sheet1_values through sheet8_sacrifices) isolated under the user's UID."
+      "description": "The planning sheets (sheet1_values through sheet8_sacrifices plus bonus sheet9_not_to_do) isolated under the user's UID."
     }
   }
 }

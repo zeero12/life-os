@@ -131,7 +131,8 @@ export const SHEET_KEY_MAP = {
   sheet5: 'sheet5_nightly_sessions',
   sheet6: 'sheet6_streaks',
   sheet7: 'sheet7_anti_goals',
-  sheet8: 'sheet8_sacrifices'
+  sheet8: 'sheet8_sacrifices',
+  sheet9: 'sheet9_not_to_do'
 };
 
 export const DOC_ID_TO_SHORT_KEY = Object.fromEntries(
@@ -152,7 +153,7 @@ function sanitizeTheme(theme) {
 
 function sanitizeActiveSheet(sheetNum) {
   const num = parseInt(sheetNum, 10);
-  if (Number.isNaN(num) || num < 1 || num > 8) return 1;
+  if (Number.isNaN(num) || num < 1 || num > 9) return 1;
   return num;
 }
 
@@ -194,7 +195,8 @@ function unwrapSheetDataFromFirestore(canonicalSheetId, sheetData) {
     canonicalSheetId === 'sheet2_goals' ||
     canonicalSheetId === 'sheet3_milestones' ||
     canonicalSheetId === 'sheet5_nightly_sessions' ||
-    canonicalSheetId === 'sheet7_anti_goals'
+    canonicalSheetId === 'sheet7_anti_goals' ||
+    canonicalSheetId === 'sheet9_not_to_do'
   ) {
     return Array.isArray(sheetData.items) ? sheetData.items : [];
   }
@@ -593,7 +595,7 @@ export async function initializeUserWorkspace(workbookState, profileInfo = {}) {
     activeSheet: workbookState.activeSheet || 1
   });
 
-  const shortKeys = ['sheet1', 'sheet2', 'sheet3', 'sheet4', 'sheet5', 'sheet6', 'sheet7', 'sheet8'];
+  const shortKeys = ['sheet1', 'sheet2', 'sheet3', 'sheet4', 'sheet5', 'sheet6', 'sheet7', 'sheet8', 'sheet9'];
   for (const shortKey of shortKeys) {
     if (workbookState[shortKey] !== undefined) {
       await saveSheetToCloud(shortKey, workbookState[shortKey]);

@@ -29,7 +29,8 @@ const VALID_SHEET_IDS = new Set([
   'sheet5_nightly_sessions',
   'sheet6_streaks',
   'sheet7_anti_goals',
-  'sheet8_sacrifices'
+  'sheet8_sacrifices',
+  'sheet9_not_to_do'
 ]);
 
 function isValidId(id: unknown): boolean {
@@ -54,7 +55,7 @@ function isValidUserPreferences(data: Record<string, unknown>, uid: string, auth
   if (!isValidId(data.uid) || data.uid !== auth.uid || data.uid !== uid) return false;
   if (data.theme !== 'dark' && data.theme !== 'light') return false;
   if (typeof data.activeSheet !== 'number' || !Number.isInteger(data.activeSheet)) return false;
-  if (data.activeSheet < 1 || data.activeSheet > 8) return false;
+  if (data.activeSheet < 1 || data.activeSheet > 9) return false;
   if (typeof data.clientUpdatedAt !== 'number' || data.clientUpdatedAt < 0) return false;
   if (typeof data.createdAt !== 'string' || typeof data.updatedAt !== 'string') return false;
   return true;
@@ -387,4 +388,38 @@ test('Dirty Dozen Payload #12: Cross-Tenant Read Attempt (User A reading User B)
     parentWorkspaceUid: 'victim-uid'
   });
   assert.strictEqual(res, 'PERMISSION_DENIED');
+});
+
+test('Legitimate Owner Create for Bonus Sheet (sheet9_not_to_do) and activeSheet=9 is ALLOWED', () => {
+  assert.ok(rulesSource.includes("sheetId == 'sheet9_not_to_do'"));
+  assert.ok(rulesSource.includes('data.activeSheet <= 9'));
+
+  const sheetRes = evaluateSheetCreate(
+    'user-1',
+    'sheet9_not_to_do',
+    {
+      uid: 'user-1',
+      sheetId: 'sheet9_not_to_do',
+      sheetData: { items: [{ id: 'ntd-1', behavior: 'No doomscrolling', active: true }] },
+      clientUpdatedAt: 1000,
+      createdAt: '2026-11-21T00:00:00Z',
+      updatedAt: '2026-11-21T00:00:00Z'
+    },
+    { auth: { uid: 'user-1' }, requestTime: '2026-11-21T00:00:00Z', parentWorkspaceUid: 'user-1' }
+  );
+  assert.strictEqual(sheetRes, 'ALLOW');
+
+  const prefRes = evaluatePreferencesCreate(
+    'user-1',
+    {
+      uid: 'user-1',
+      theme: 'dark',
+      activeSheet: 9,
+      clientUpdatedAt: 1000,
+      createdAt: '2026-11-21T00:00:00Z',
+      updatedAt: '2026-11-21T00:00:00Z'
+    },
+    { auth: { uid: 'user-1' }, requestTime: '2026-11-21T00:00:00Z', parentWorkspaceUid: 'user-1' }
+  );
+  assert.strictEqual(prefRes, 'ALLOW');
 });

@@ -1418,6 +1418,73 @@
       overflow-y: auto;
     }
 
+    .confrontation-text.nottodo-confrontation-mode {
+      font-family: var(--font-sans);
+      font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+      line-height: 1.6;
+      text-transform: none;
+      white-space: normal;
+      text-align: left;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 0.5rem;
+    }
+
+    .confrontation-nottodo-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .confrontation-nottodo-line {
+      display: block;
+      line-height: 1.65;
+    }
+
+    .confrontation-nottodo-line + .confrontation-nottodo-line {
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .confrontation-label-red {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #FF6B6B;
+      font-weight: 700;
+      padding: 0.14rem 0.58rem;
+      border-radius: 6px;
+      margin-right: 0.55rem;
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+
+    .confrontation-neverdo-content {
+      color: #FFFFFF;
+      font-weight: 500;
+      text-transform: none;
+    }
+
+    .confrontation-label-green {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #34D399;
+      font-weight: 700;
+      padding: 0.14rem 0.58rem;
+      border-radius: 6px;
+      margin-right: 0.55rem;
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+
+    .confrontation-instead-content {
+      color: #FCD34D;
+      font-weight: 500;
+      text-transform: none;
+    }
+
     .confrontation-footer {
       display: flex;
       justify-content: space-between;
@@ -5644,14 +5711,53 @@
               : `No rules in "${escapeHtml(sheet9FilterCategory)}" yet. Switch to "All" or add a new rule in this category.`}
           </div>
         ` : `
-          <div class="nottodo-list">
+          <div class="nottodo-list" id="nottodo-list-container">
             ${filteredItems.map((item, visibleIdx) => {
               const isActive = item.active !== false;
               const safeId = escapeHtml(item.id);
               return `
-                <div class="nottodo-item-card ${isActive ? '' : 'paused'}">
+                <div
+                  class="nottodo-item-card goal-card-draggable ${isActive ? '' : 'paused'}"
+                  id="nottodo-card-${safeId}"
+                  draggable="true"
+                  data-ntd-id="${safeId}"
+                  ondragstart="handleNotToDoDragStart(event, '${safeId}')"
+                  ondragover="handleNotToDoDragOver(event)"
+                  ondragenter="handleNotToDoDragEnter(event, '${safeId}')"
+                  ondragleave="handleNotToDoDragLeave(event)"
+                  ondrop="handleNotToDoDrop(event, '${safeId}')"
+                  ondragend="handleNotToDoDragEnd(event)"
+                >
                   <div class="nottodo-item-header">
                     <div class="nottodo-item-header-left">
+                      <button
+                        type="button"
+                        class="drag-handle-btn"
+                        title="Drag and drop to rearrange Not-To-Do rules"
+                        aria-label="Drag and drop handle"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="15" cy="19" r="1.5"/></svg>
+                      </button>
+                      <div style="display: inline-flex; gap: 3px;">
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-swap"
+                          style="padding: 0.25rem 0.5rem; font-size: 0.72rem; line-height: 1; border-radius: 4px;"
+                          onclick="event.stopPropagation(); swapNotToDo('${safeId}', -1)"
+                          ${visibleIdx === 0 ? 'disabled' : ''}
+                          title="Move up / swap with previous rule"
+                          aria-label="Move rule up"
+                        >&#9650;</button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-swap"
+                          style="padding: 0.25rem 0.5rem; font-size: 0.72rem; line-height: 1; border-radius: 4px;"
+                          onclick="event.stopPropagation(); swapNotToDo('${safeId}', 1)"
+                          ${visibleIdx === filteredItems.length - 1 ? 'disabled' : ''}
+                          title="Move down / swap with next rule"
+                          aria-label="Move rule down"
+                        >&#9660;</button>
+                      </div>
                       <span class="nottodo-num-badge">#${String(visibleIdx + 1).padStart(2, '0')}</span>
                       <button
                         type="button"
@@ -5716,6 +5822,107 @@
           </div>
         `}
       `;
+    }
+
+    let draggedNotToDoId = null;
+
+    function handleNotToDoDragStart(e, id) {
+      if (e.target && ['TEXTAREA', 'INPUT', 'SELECT', 'OPTION'].includes(e.target.tagName)) {
+        e.preventDefault();
+        return;
+      }
+      draggedNotToDoId = id;
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(id));
+      }
+      setTimeout(() => {
+        const card = document.getElementById(`nottodo-card-${id}`);
+        if (card) card.classList.add('is-dragging');
+      }, 0);
+    }
+
+    function handleNotToDoDragOver(e) {
+      e.preventDefault();
+      if (e.dataTransfer) {
+        e.dataTransfer.dropEffect = 'move';
+      }
+    }
+
+    function handleNotToDoDragEnter(e, id) {
+      e.preventDefault();
+      const card = e.currentTarget;
+      if (card && id !== draggedNotToDoId) {
+        card.classList.add('drag-over');
+      }
+    }
+
+    function handleNotToDoDragLeave(e) {
+      const card = e.currentTarget;
+      if (card && !card.contains(e.relatedTarget)) {
+        card.classList.remove('drag-over');
+      }
+    }
+
+    function handleNotToDoDrop(e, targetId) {
+      e.preventDefault();
+      e.stopPropagation();
+      const card = e.currentTarget;
+      if (card) card.classList.remove('drag-over');
+
+      let sourceId = draggedNotToDoId;
+      if (!sourceId && e.dataTransfer) {
+        sourceId = e.dataTransfer.getData('text/plain');
+      }
+
+      if (!sourceId || sourceId === targetId) {
+        draggedNotToDoId = null;
+        return;
+      }
+
+      const sourceIdx = (sheet9NotToDo || []).findIndex(item => item.id === sourceId);
+      const targetIdx = (sheet9NotToDo || []).findIndex(item => item.id === targetId);
+      draggedNotToDoId = null;
+
+      if (sourceIdx === -1 || targetIdx === -1 || sourceIdx === targetIdx) return;
+
+      const [movedItem] = sheet9NotToDo.splice(sourceIdx, 1);
+      sheet9NotToDo.splice(targetIdx, 0, movedItem);
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      renderActiveSheet();
+      showToast("Not-To-Do rules rearranged");
+    }
+
+    function handleNotToDoDragEnd(e) {
+      draggedNotToDoId = null;
+      document.querySelectorAll('.nottodo-item-card').forEach(el => {
+        el.classList.remove('is-dragging');
+        el.classList.remove('drag-over');
+      });
+    }
+
+    function swapNotToDo(id, direction) {
+      const items = Array.isArray(sheet9NotToDo) ? sheet9NotToDo : [];
+      const visibleList = sheet9FilterCategory === 'All'
+        ? items
+        : items.filter(it => (it.category || 'Work & Habits') === sheet9FilterCategory);
+
+      const visibleIdx = visibleList.findIndex(it => it.id === id);
+      const neighborIdx = visibleIdx + direction;
+      if (visibleIdx === -1 || neighborIdx < 0 || neighborIdx >= visibleList.length) return;
+
+      const neighborId = visibleList[neighborIdx].id;
+      const idxA = items.findIndex(it => it.id === id);
+      const idxB = items.findIndex(it => it.id === neighborId);
+      if (idxA === -1 || idxB === -1) return;
+
+      const temp = items[idxA];
+      items[idxA] = items[idxB];
+      items[idxB] = temp;
+
+      saveData(STORAGE_KEYS.sheet9, sheet9NotToDo);
+      renderActiveSheet();
+      showToast("Not-To-Do rule swapped position");
     }
 
     function setNotToDoFilter(category) {
@@ -5850,11 +6057,11 @@
         return;
       }
 
-      modalStatements = activeRules.map(item => {
-        const ruleText = stripOuterQuotes(item.behavior);
-        const repText = stripOuterQuotes(item.replacement || '');
-        return repText ? `${ruleText} — Instead: ${repText}` : ruleText;
-      });
+      modalStatements = activeRules.map(item => ({
+        type: 'nottodo',
+        behavior: stripOuterQuotes(item.behavior),
+        replacement: stripOuterQuotes(item.replacement || '')
+      }));
       modalCurrentIdx = 0;
       modalTypeTitle = "NOT-TO-DO GUARDRAILS";
       renderModalStep();
@@ -5868,7 +6075,30 @@
       document.getElementById('modal-session-tag').textContent = modalTypeTitle;
       document.getElementById('modal-step-counter').textContent = `Statement ${current} of ${total}`;
       document.getElementById('modal-progress-bar').style.width = `${(current / total) * 100}%`;
-      document.getElementById('modal-confrontation-text').textContent = modalStatements[modalCurrentIdx];
+
+      const textEl = document.getElementById('modal-confrontation-text');
+      const currentItem = modalStatements[modalCurrentIdx];
+
+      if (currentItem && typeof currentItem === 'object' && currentItem.type === 'nottodo') {
+        textEl.classList.add('nottodo-confrontation-mode');
+        textEl.innerHTML = `
+          <div class="confrontation-nottodo-stack">
+            <div class="confrontation-nottodo-line">
+              <span class="confrontation-label-red">Never Do:</span>
+              <span class="confrontation-neverdo-content">${escapeHtml(currentItem.behavior)}</span>
+            </div>
+            ${currentItem.replacement ? `
+              <div class="confrontation-nottodo-line">
+                <span class="confrontation-label-green">Instead, Do This:</span>
+                <span class="confrontation-instead-content">${escapeHtml(currentItem.replacement)}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        textEl.classList.remove('nottodo-confrontation-mode');
+        textEl.textContent = currentItem;
+      }
 
       document.getElementById('modal-prev-btn').style.visibility = modalCurrentIdx === 0 ? 'hidden' : 'visible';
 

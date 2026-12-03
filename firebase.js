@@ -118,7 +118,9 @@ export async function testConnection() {
   }
 }
 
-testConnection();
+if (typeof window !== 'undefined') {
+  testConnection();
+}
 
 // ============================================================================
 // 4. SHEET KEY MAPPING & PAYLOAD SANITIZATION
@@ -170,10 +172,10 @@ function sanitizeEmail(email) {
   return 'user@lifefocus.local';
 }
 
-function wrapSheetDataForFirestore(canonicalSheetId, rawData) {
+export function wrapSheetDataForFirestore(canonicalSheetId, rawData) {
   if (Array.isArray(rawData)) {
     return {
-      items: rawData.slice(0, 50)
+      items: [...rawData]
     };
   }
   if (rawData && typeof rawData === 'object') {
@@ -188,7 +190,7 @@ function wrapSheetDataForFirestore(canonicalSheetId, rawData) {
   return { items: [] };
 }
 
-function unwrapSheetDataFromFirestore(canonicalSheetId, sheetData) {
+export function unwrapSheetDataFromFirestore(canonicalSheetId, sheetData) {
   if (!sheetData || typeof sheetData !== 'object') return null;
   if (
     canonicalSheetId === 'sheet1_values' ||

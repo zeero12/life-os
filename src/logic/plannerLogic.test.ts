@@ -17,6 +17,10 @@ import {
   DeepTask,
   Goal,
 } from './plannerLogic';
+import {
+  wrapSheetDataForFirestore,
+  unwrapSheetDataFromFirestore,
+} from '../../firebase.js';
 
 test('goal limit enforcement (max 5)', () => {
   assert.equal(canAddGoal(0), true);
@@ -164,4 +168,81 @@ test('formatHoursAndMins formats hours and minutes readably', () => {
   assert.equal(formatHoursAndMins(45), '45 mins');
   assert.equal(formatHoursAndMins(1), '1 min');
   assert.equal(formatHoursAndMins(0), '0 mins');
+});
+
+function makeNightlySessions(count: number) {
+  return Array.from({ length: count }, (_, idx) => ({
+    id: `sess-${idx + 1}`,
+    date: `2026-01-${String((idx % 28) + 1).padStart(2, '0')}`,
+    timeBlock: '06:00 – 09:00 AM',
+    title: `Nightly Session #${idx + 1}`,
+    q1: `Start and finish focus block #${idx + 1}`,
+    q7Etf: 120,
+    smallCircleAchieved: true,
+    largeCircleAchieved: idx % 2 === 0,
+    createdAt: 1700000000000 + idx * 86400000,
+  }));
+}
+
+test('wrapSheetDataForFirestore saves all 51 nightly sessions without truncation and reloads them intact', () => {
+  const sessions = makeNightlySessions(51);
+  const wrapped = wrapSheetDataForFirestore('sheet5_nightly_sessions', sessions) as {
+    items: ReturnType<typeof makeNightlySessions>;
+  };
+
+  assert.ok(Array.isArray(wrapped.items));
+  assert.equal(wrapped.items.length, 51);
+  assert.equal(wrapped.items[0].id, 'sess-1');
+  assert.equal(wrapped.items[50].id, 'sess-51');
+  assert.notStrictEqual(wrapped.items, sessions);
+
+  // Simulate Firestore reload round-trip (serialize -> deserialize -> unwrap)
+  const reloadedPayload = JSON.parse(JSON.stringify(wrapped));
+  const unwrapped = unwrapSheetDataFromFirestore('sheet5_nightly_sessions', reloadedPayload);
+  assert.deepEqual(unwrapped, sessions);
+});
+
+test('wrapSheetDataForFirestore saves all 120 nightly sessions without truncation and reloads them intact', () => {
+  const sessions = makeNightlySessions(120);
+  const wrapped = wrapSheetDataForFirestore('sheet5_nightly_sessions', sessions) as {
+    items: ReturnType<typeof makeNightlySessions>;
+  };
+
+  assert.ok(Array.isArray(wrapped.items));
+  assert.equal(wrapped.items.length, 120);
+  assert.equal(wrapped.items[0].id, 'sess-1');
+  assert.equal(wrapped.items[49].id, 'sess-50');
+  assert.equal(wrapped.items[50].id, 'sess-51');
+  assert.equal(wrapped.items[119].id, 'sess-120');
+
+  const reloadedPayload = JSON.parse(JSON.stringify(wrapped));
+  const unwrapped = unwrapSheetDataFromFirestore('sheet5_nightly_sessions', reloadedPayload);
+  assert.deepEqual(unwrapped, sessions);
+});
+
+test('wrapSheetDataForFirestore and unwrapSheetDataFromFirestore preserve shapes for all existing sheets', () => {
+  const values = [{ id: 1, declaration: 'Truth above comfort.' }];
+  const wrappedValues = wrapSheetDataForFirestore('sheet1_values', values);
+  assert.deepEqual(wrappedValues, { items: values });
+  assert.deepEqual(unwrapSheetDataFromFirestore('sheet1_values', wrappedValues), values);
+
+  const week = { deepTasks: [{ id: 'dt-1', name: 'Deep' }], shallowTasks: [{ id: 'st-1', name: 'Shallow' }] };
+  const wrappedWeek = wrapSheetDataForFirestore('sheet4_weekly_tasks', week);
+  assert.deepEqual(wrappedWeek, week);
+  assert.deepEqual(unwrapSheetDataFromFirestore('sheet4_weekly_tasks', wrappedWeek), week);
+
+  const streaks = { '2026-11-01': 'full', '2026-11-02': 'half' };
+  const wrappedStreaks = wrapSheetDataForFirestore('sheet6_streaks', streaks);
+  assert.deepEqual(wrappedStreaks, { days: streaks });
+  assert.deepEqual(unwrapSheetDataFromFirestore('sheet6_streaks', wrappedStreaks), streaks);
+
+  const sacrifices = { sacrifices: ['Doomscrolling'], nonNegotiables: ['8h sleep'] };
+  const wrappedSacrifices = wrapSheetDataForFirestore('sheet8_sacrifices', sacrifices);
+  assert.deepEqual(wrappedSacrifices, sacrifices);
+  assert.deepEqual(unwrapSheetDataFromFirestore('sheet8_sacrifices', wrappedSacrifices), sacrifices);
+
+  const notToDo = [{ id: 'ntd-1', behavior: 'No phone in morning', active: true }];
+  const wrappedNotToDo = wrapSheetDataForFirestore('sheet9_not_to_do', notToDo);
+  assert.deepEqual(wrappedNotToDo, { items: notToDo });
+  assert.deepEqual(unwrapSheetDataFromFirestore('sheet9_not_to_do', wrappedNotToDo), notToDo);
 });

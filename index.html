@@ -224,6 +224,11 @@
       flex-shrink: 1;
     }
 
+    .brand > div {
+      min-width: 0;
+      overflow: hidden;
+    }
+
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -1899,22 +1904,23 @@
       }
 
       header {
-        padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.75rem 0.5rem 0.75rem;
+        padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.65rem 0.5rem 0.65rem;
+        gap: 0.4rem;
       }
 
       .brand {
-        gap: 0.5rem;
+        gap: 0.45rem;
       }
 
       .brand-mark {
-        width: 30px;
-        height: 30px;
-        font-size: 0.98rem;
+        width: 28px;
+        height: 28px;
+        font-size: 0.92rem;
       }
 
       .brand-title {
-        font-size: 0.96rem;
-        letter-spacing: 0.05em;
+        font-size: 0.86rem;
+        letter-spacing: 0.04em;
       }
 
       /* Prevent iOS Safari zoom on input focus & ensure 44px touch targets */
@@ -2490,6 +2496,182 @@
       background: var(--bg-card);
       color: var(--text-muted);
     }
+
+    /* TickTick Integration Modal */
+    #ticktick-modal {
+      z-index: 1050;
+    }
+
+    .ticktick-modal-box {
+      max-width: 520px;
+    }
+
+    .ticktick-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ticktick-close-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-elevated);
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ticktick-close-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-heading);
+    }
+
+    .ticktick-status-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .ticktick-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ticktick-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .ticktick-status-pill.is-connected {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .ticktick-status-pill.is-warning {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .ticktick-meta-line {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .ticktick-meta-strong {
+      color: var(--text-heading);
+      font-weight: 600;
+    }
+
+    .ticktick-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ticktick-projects-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .ticktick-projects-heading {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .ticktick-projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .ticktick-project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .ticktick-project-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .ticktick-project-kind {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 0.14rem 0.42rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 599px) {
+      .header-actions {
+        gap: 0.3rem;
+      }
+
+      .header-actions .btn-sm {
+        padding: 0.4rem 0.52rem;
+      }
+
+      .ticktick-actions-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .ticktick-actions-row > .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2701,6 +2883,12 @@
             <span>Logout</span>
           </button>
         </div>
+
+        <!-- TickTick Integration Button (Desktop label, mobile icon-only) -->
+        <button type="button" class="btn btn-sm" id="header-ticktick-btn" onclick="openTickTickModal()" title="TickTick connection and projects" aria-label="TickTick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2.2 2.2L16 9.5"/></svg>
+          <span class="btn-text-hide-mob">TickTick</span>
+        </button>
 
         <!-- Mobile / Tablet Account & Actions Menu Trigger -->
         <button type="button" class="btn btn-sm mobile-header-menu-btn" id="mobile-header-menu-btn" onclick="openMobileAccountMenu()" aria-label="Open Account and Backup Menu" title="Account, Backup & Actions">
@@ -2998,6 +3186,14 @@
           <span style="font-size: 0.72rem; color: var(--text-dim);">Restore</span>
         </button>
 
+        <button type="button" class="mobile-menu-action-row" onclick="closeMobileAccountMenu(); openTickTickModal();">
+          <span class="mobile-menu-action-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2.2 2.2L16 9.5"/></svg>
+            <span>TickTick</span>
+          </span>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Projects</span>
+        </button>
+
         <button type="button" class="mobile-menu-action-row danger" onclick="closeMobileAccountMenu(); confirmResetDefaults();">
           <span class="mobile-menu-action-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -3076,6 +3272,22 @@
   <!-- Toast Notification Container -->
   <div id="toast" role="status" aria-live="polite">
     <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- TickTick Connection & Read-Only Projects Modal -->
+  <div class="confirm-modal-overlay" id="ticktick-modal" role="dialog" aria-modal="true" aria-labelledby="ticktick-modal-title" onclick="handleTickTickBackdropClick(event)">
+    <div class="confirm-modal-box ticktick-modal-box">
+      <div class="ticktick-modal-header">
+        <div class="confirm-modal-title" id="ticktick-modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2.2 2.2L16 9.5"/></svg>
+          <span>TickTick Connection</span>
+        </div>
+        <button type="button" class="ticktick-close-btn" onclick="closeTickTickModal()" aria-label="Close TickTick modal">&times;</button>
+      </div>
+      <div id="ticktick-modal-body" style="display: flex; flex-direction: column; gap: 0.9rem;">
+        <div class="confirm-modal-message">Loading TickTick status...</div>
+      </div>
+    </div>
   </div>
 
   <!-- Custom Confirmation Dialog Modal -->
@@ -3457,6 +3669,7 @@
       const anyOpen =
         document.getElementById('confrontation-modal')?.classList.contains('active') ||
         document.getElementById('confirm-dialog-modal')?.classList.contains('active') ||
+        document.getElementById('ticktick-modal')?.classList.contains('active') ||
         document.getElementById('migration-modal')?.classList.contains('active') ||
         document.getElementById('mobile-sheets-drawer-overlay')?.classList.contains('active') ||
         document.getElementById('mobile-account-menu-overlay')?.classList.contains('active');
@@ -6339,7 +6552,8 @@
       saveSheetToCloud,
       savePreferencesToCloud,
       saveFullWorkbookToCloud,
-      subscribeToUserWorkspace
+      subscribeToUserWorkspace,
+      getIdTokenForApi
     } from '/firebase.js';
 
     let activeUser = null;
@@ -7159,12 +7373,421 @@
 
         // Attach real-time cross-device synchronization listener after workspace is ready
         attachCloudWorkspaceListeners();
+        handlePendingTickTickRedirect();
       } catch (err) {
         console.error("Workspace initialization/loading failed:", err);
         setCloudSyncIndicator('error', 'Load Error (Click to Retry)');
         showToast("Could not load cloud workspace. Click 'Load Error' in header to retry.");
       }
     });
+
+    // ------------------------------------------------------------------------
+    // 9. TickTick Integration (Milestone 1: Connect, Status, Read-Only Projects)
+    // ------------------------------------------------------------------------
+    const ticktickState = {
+      view: 'loading',
+      statusData: null,
+      projects: null,
+      projectsLoading: false,
+      projectsError: '',
+      errorMessage: '',
+      actionBusy: false
+    };
+
+    let ticktickRedirectHandled = false;
+
+    async function callTickTickApi(endpoint) {
+      const token = await getIdTokenForApi();
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      let data = null;
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+      }
+
+      return {
+        ok: response.ok,
+        status: response.status,
+        data
+      };
+    }
+
+    function formatTickTickDate(ms) {
+      if (typeof ms !== 'number' || !Number.isFinite(ms)) return '';
+      try {
+        return new Date(ms).toLocaleDateString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderTickTickModal() {
+      const bodyEl = document.getElementById('ticktick-modal-body');
+      if (!bodyEl) return;
+
+      if (ticktickState.view === 'loading') {
+        bodyEl.innerHTML = `
+          <div class="ticktick-status-card" style="align-items: center; text-align: center; padding: 1.5rem 1rem;">
+            <div class="spinner-inline" style="width: 22px; height: 22px; border-color: var(--border-gold); border-top-color: var(--gold-primary);"></div>
+            <div class="ticktick-meta-line">Checking TickTick connection...</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (ticktickState.view === 'not_configured') {
+        bodyEl.innerHTML = `
+          <div class="ticktick-status-card">
+            <div class="ticktick-status-row">
+              <span class="ticktick-status-pill">Not Configured</span>
+            </div>
+            <div class="ticktick-meta-line">
+              TickTick integration is not configured on the server yet. Please add the required TickTick and Firebase server settings before connecting.
+            </div>
+          </div>
+          <div class="ticktick-actions-row">
+            <button type="button" class="btn btn-sm" onclick="closeTickTickModal()">Close</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (ticktickState.view === 'error') {
+        bodyEl.innerHTML = `
+          <div class="ticktick-status-card">
+            <div class="ticktick-status-row">
+              <span class="ticktick-status-pill is-warning">Error</span>
+            </div>
+            <div class="ticktick-meta-line">${escapeHtml(ticktickState.errorMessage || 'Could not check TickTick status right now.')}</div>
+          </div>
+          <div class="ticktick-actions-row">
+            <button type="button" class="btn btn-sm" onclick="closeTickTickModal()">Close</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="refreshTickTickStatus()">Retry</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (ticktickState.view === 'reconnect_required') {
+        const reasonText =
+          ticktickState.statusData && ticktickState.statusData.expired
+            ? 'Your TickTick access token has expired. Reconnect your TickTick account to continue viewing your projects.'
+            : 'Your TickTick authorization is no longer valid and needs to be reconnected.';
+
+        bodyEl.innerHTML = `
+          <div class="ticktick-status-card">
+            <div class="ticktick-status-row">
+              <span class="ticktick-status-pill is-warning">Reconnect Required</span>
+            </div>
+            <div class="ticktick-meta-line">${escapeHtml(reasonText)}</div>
+          </div>
+          <div class="ticktick-actions-row">
+            <button type="button" class="btn btn-sm btn-danger" onclick="confirmDisconnectTickTick()" ${ticktickState.actionBusy ? 'disabled' : ''}>Disconnect</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="connectTickTickAccount()" ${ticktickState.actionBusy ? 'disabled' : ''}>
+              ${ticktickState.actionBusy ? 'Starting...' : 'Reconnect'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (ticktickState.view === 'not_connected') {
+        bodyEl.innerHTML = `
+          <div class="ticktick-status-card">
+            <div class="ticktick-status-row">
+              <span class="ticktick-status-pill">Not Connected</span>
+            </div>
+            <div class="ticktick-meta-line">
+              Connect your TickTick account with read-only project access to view your TickTick projects inside Life Focus OS.
+            </div>
+          </div>
+          <div class="ticktick-actions-row">
+            <button type="button" class="btn btn-sm" onclick="closeTickTickModal()">Close</button>
+            <button type="button" class="btn btn-sm btn-gold" onclick="connectTickTickAccount()" ${ticktickState.actionBusy ? 'disabled' : ''}>
+              ${ticktickState.actionBusy ? 'Redirecting...' : 'Connect'}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Connected state
+      const info = ticktickState.statusData || {};
+      const expiresDateText = formatTickTickDate(info.expiresAt);
+      const hasExpiry = typeof info.daysRemaining === 'number' && expiresDateText;
+      const expirySummary = hasExpiry
+        ? `Expires ${expiresDateText} (${info.daysRemaining} ${info.daysRemaining === 1 ? 'day' : 'days'} remaining)`
+        : 'Expiry date not provided by TickTick';
+
+      let projectsSectionHtml = '';
+      if (ticktickState.projectsError) {
+        projectsSectionHtml = `
+          <div class="ticktick-meta-line" style="color: var(--danger-text);">
+            ${escapeHtml(ticktickState.projectsError)}
+          </div>
+        `;
+      } else if (Array.isArray(ticktickState.projects)) {
+        if (ticktickState.projects.length === 0) {
+          projectsSectionHtml = `
+            <div class="ticktick-projects-wrap">
+              <div class="ticktick-projects-heading">Projects (0)</div>
+              <div class="ticktick-meta-line">No TickTick projects found on this account.</div>
+            </div>
+          `;
+        } else {
+          const rowsHtml = ticktickState.projects
+            .map((project) => {
+              const safeName = escapeHtml(project.name || 'Untitled Project');
+              const kindParts = [];
+              if (project.kind) kindParts.push(project.kind);
+              if (project.closed) kindParts.push('Closed');
+              const safeKind = escapeHtml(kindParts.join(' • ') || 'PROJECT');
+              return `
+                <div class="ticktick-project-row">
+                  <span class="ticktick-project-name">${safeName}</span>
+                  <span class="ticktick-project-kind">${safeKind}</span>
+                </div>
+              `;
+            })
+            .join('');
+
+          projectsSectionHtml = `
+            <div class="ticktick-projects-wrap">
+              <div class="ticktick-projects-heading">Projects (${ticktickState.projects.length})</div>
+              <div class="ticktick-projects-list">${rowsHtml}</div>
+            </div>
+          `;
+        }
+      }
+
+      bodyEl.innerHTML = `
+        <div class="ticktick-status-card">
+          <div class="ticktick-status-row">
+            <span class="ticktick-status-pill is-connected">Connected</span>
+          </div>
+          <div class="ticktick-meta-line">
+            <span class="ticktick-meta-strong">Token status:</span> ${escapeHtml(expirySummary)}
+          </div>
+        </div>
+        ${projectsSectionHtml}
+        <div class="ticktick-actions-row">
+          <button type="button" class="btn btn-sm btn-danger" onclick="confirmDisconnectTickTick()" ${ticktickState.actionBusy || ticktickState.projectsLoading ? 'disabled' : ''}>
+            Disconnect
+          </button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="loadTickTickProjects()" ${ticktickState.projectsLoading || ticktickState.actionBusy ? 'disabled' : ''}>
+            ${ticktickState.projectsLoading ? 'Loading Projects...' : 'Load Projects'}
+          </button>
+        </div>
+      `;
+    }
+
+    window.refreshTickTickStatus = async function() {
+      ticktickState.view = 'loading';
+      ticktickState.errorMessage = '';
+      ticktickState.projectsError = '';
+      renderTickTickModal();
+
+      try {
+        const res = await callTickTickApi('/api/ticktick/status');
+        if (res.status === 503 && res.data && res.data.error === 'not_configured') {
+          ticktickState.view = 'not_configured';
+          ticktickState.statusData = null;
+          renderTickTickModal();
+          return;
+        }
+        if (!res.ok || !res.data) {
+          ticktickState.view = 'error';
+          ticktickState.errorMessage =
+            (res.data && res.data.message) || 'Could not load TickTick connection status.';
+          renderTickTickModal();
+          return;
+        }
+
+        ticktickState.statusData = res.data;
+        if (res.data.status === 'reauthorization_required' || res.data.expired) {
+          ticktickState.view = 'reconnect_required';
+        } else if (res.data.connected) {
+          ticktickState.view = 'connected';
+        } else {
+          ticktickState.view = 'not_connected';
+          ticktickState.projects = null;
+        }
+        renderTickTickModal();
+      } catch (err) {
+        ticktickState.view = 'error';
+        ticktickState.errorMessage =
+          err && err.message ? err.message : 'Could not reach TickTick status endpoint.';
+        renderTickTickModal();
+      }
+    };
+
+    window.openTickTickModal = function() {
+      const modal = document.getElementById('ticktick-modal');
+      if (!modal) return;
+      modal.classList.add('active');
+      if (typeof window.syncBodyModalScrollLock === 'function') {
+        window.syncBodyModalScrollLock();
+      }
+      window.refreshTickTickStatus();
+    };
+
+    window.closeTickTickModal = function() {
+      const modal = document.getElementById('ticktick-modal');
+      if (!modal) return;
+      modal.classList.remove('active');
+      if (typeof window.syncBodyModalScrollLock === 'function') {
+        window.syncBodyModalScrollLock();
+      }
+    };
+
+    window.handleTickTickBackdropClick = function(e) {
+      if (e.target && e.target.id === 'ticktick-modal') {
+        window.closeTickTickModal();
+      }
+    };
+
+    window.connectTickTickAccount = async function() {
+      if (ticktickState.actionBusy) return;
+      ticktickState.actionBusy = true;
+      renderTickTickModal();
+
+      try {
+        const res = await callTickTickApi('/api/ticktick/start');
+        if (res.status === 503 && res.data && res.data.error === 'not_configured') {
+          ticktickState.actionBusy = false;
+          ticktickState.view = 'not_configured';
+          renderTickTickModal();
+          return;
+        }
+        if (!res.ok || !res.data || !res.data.url) {
+          ticktickState.actionBusy = false;
+          renderTickTickModal();
+          showToast('Could not start TickTick connection. Please try again.');
+          return;
+        }
+
+        window.location.href = res.data.url;
+      } catch {
+        ticktickState.actionBusy = false;
+        renderTickTickModal();
+        showToast('Could not start TickTick connection. Please try again.');
+      }
+    };
+
+    window.loadTickTickProjects = async function() {
+      if (ticktickState.projectsLoading) return;
+      ticktickState.projectsLoading = true;
+      ticktickState.projectsError = '';
+      renderTickTickModal();
+
+      try {
+        const res = await callTickTickApi('/api/ticktick/projects');
+        ticktickState.projectsLoading = false;
+
+        if (res.status === 503 && res.data && res.data.error === 'not_configured') {
+          ticktickState.view = 'not_configured';
+          renderTickTickModal();
+          return;
+        }
+        if (res.status === 401 && res.data && res.data.error === 'reconnect_required') {
+          ticktickState.view = 'reconnect_required';
+          ticktickState.projects = null;
+          renderTickTickModal();
+          showToast('TickTick connection expired. Please reconnect.');
+          return;
+        }
+        if (res.status === 429) {
+          ticktickState.projectsError =
+            (res.data && res.data.message) ||
+            'TickTick rate limit reached. Please wait a moment and try again.';
+          renderTickTickModal();
+          return;
+        }
+        if (!res.ok || !res.data || !Array.isArray(res.data.projects)) {
+          ticktickState.projectsError =
+            (res.data && res.data.message) || 'Could not load TickTick projects right now.';
+          renderTickTickModal();
+          return;
+        }
+
+        ticktickState.projects = res.data.projects;
+        renderTickTickModal();
+      } catch {
+        ticktickState.projectsLoading = false;
+        ticktickState.projectsError = 'Could not load TickTick projects right now.';
+        renderTickTickModal();
+      }
+    };
+
+    window.confirmDisconnectTickTick = function() {
+      showConfirmDialog(
+        'Disconnect TickTick',
+        'Are you sure you want to disconnect your TickTick account? You can reconnect at any time.',
+        'Disconnect',
+        async () => {
+          ticktickState.actionBusy = true;
+          renderTickTickModal();
+
+          try {
+            const res = await callTickTickApi('/api/ticktick/disconnect');
+            ticktickState.actionBusy = false;
+            if (!res.ok) {
+              renderTickTickModal();
+              showToast('Could not disconnect TickTick right now.');
+              return;
+            }
+
+            ticktickState.projects = null;
+            ticktickState.projectsError = '';
+            ticktickState.statusData = { connected: false, status: 'disconnected' };
+            ticktickState.view = 'not_connected';
+            renderTickTickModal();
+            showToast('TickTick disconnected');
+          } catch {
+            ticktickState.actionBusy = false;
+            renderTickTickModal();
+            showToast('Could not disconnect TickTick right now.');
+          }
+        }
+      );
+    };
+
+    function handlePendingTickTickRedirect() {
+      if (ticktickRedirectHandled) return;
+      const url = new URL(window.location.href);
+      const ticktickParam = url.searchParams.get('ticktick');
+      if (!ticktickParam) return;
+
+      ticktickRedirectHandled = true;
+      url.searchParams.delete('ticktick');
+      const cleaned = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+      window.history.replaceState({}, document.title, cleaned);
+
+      if (ticktickParam === 'connected') {
+        showToast('TickTick connected successfully');
+      } else if (ticktickParam === 'denied') {
+        showToast('TickTick authorization was canceled');
+      } else {
+        showToast('Could not connect TickTick. Please try again.');
+      }
+
+      window.openTickTickModal();
+    }
   </script>
 </body>
 </html>

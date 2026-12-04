@@ -226,6 +226,14 @@ export function getCurrentUser() {
   };
 }
 
+export async function getIdTokenForApi() {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('User must be signed in.');
+  }
+  return user.getIdToken();
+}
+
 export async function registerWithEmail({ fullName, email, password }) {
   const cleanName = String(fullName || '').trim();
   const cleanEmail = String(email || '').trim();
